@@ -6,8 +6,6 @@ import com.example.springseciuritydemo.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 public class UserService {
 
@@ -17,19 +15,20 @@ public class UserService {
     public UserService(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder) {
-
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
     public User registerUser(String name, String email, String password) {
 
+        email = email.trim().toLowerCase();
+
         if (userRepository.existsByEmail(email)) {
             throw new IllegalArgumentException("Email already registered");
         }
 
         User user = new User();
-        user.setName(name);
+        user.setName(name.trim());
         user.setEmail(email);
         user.setPasswordHash(passwordEncoder.encode(password));
 
@@ -38,12 +37,14 @@ public class UserService {
 
     public boolean authenticateUser(String email, String password) {
 
-        Optional<User> user = userRepository.findByEmail(email);
-
-        return user.filter(u ->
-                u.isEnabled()
+        return userRepository.findByEmail(
+                email.trim().toLowerCase()
+        ).filter(user ->
+                user.isEnabled()
                         && passwordEncoder.matches(
-                        password, u.getPasswordHash())
+                        password,
+                        user.getPasswordHash()
+                )
         ).isPresent();
     }
 }
