@@ -1,7 +1,7 @@
 # Spring Security Demo
 
 ## Project Overview
-A Spring Boot application demonstrating user registration, password encryption, and JWT-based authentication using Spring Security.
+A Spring Boot application demonstrating secure user registration, login, JWT-based authentication, and role-based authorization using Spring Security.
 
 ## Technologies Used
 •⁠  ⁠Java 21
@@ -15,66 +15,60 @@ A Spring Boot application demonstrating user registration, password encryption, 
 
 ## Features Implemented
 •⁠  ⁠User Registration API
+•⁠  ⁠User Login API
 •⁠  ⁠Password encryption using BCrypt
-•⁠  ⁠H2 Database integration
-•⁠  ⁠JWT token generation implementation
+•⁠  ⁠JWT token generation
 •⁠  ⁠JWT Authentication Filter
-•⁠  ⁠Role-based authorization
+•⁠  ⁠Role-based authorization (ADMIN, INSTRUCTOR, STUDENT)
 •⁠  ⁠Stateless session management
+•⁠  ⁠H2 Database integration
 
 ## API Endpoints
 
-### 1. User Registration
-*POST* ⁠ /api/auth/register ⁠
-
-Request Body:
-⁠ json
-{
-"name": "Diksha",
-"email": "diksha@example.com",
-"password": "Test@12345"
-}
- ⁠
-
-### 2. User Login
-*POST* ⁠ /api/auth/login ⁠
-
-Request Body:
-⁠ json
-{
-"email": "diksha@example.com",
-"password": "Test@12345"
-}
- ⁠
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | /api/auth/register | Public |
+| POST | /api/auth/login | Public |
+| GET | /api/me | Authenticated |
+| GET | /api/admin/test | ADMIN |
+| GET | /api/courses | Authenticated |
+| POST | /api/courses | INSTRUCTOR / ADMIN |
 
 ## Database Configuration
-Database: H2 In-Memory Database
+•⁠  ⁠Database: H2 In-Memory Database
+•⁠  ⁠JDBC URL: jdbc:h2:mem:securitydb
+•⁠  ⁠H2 Console: http://localhost:8080/h2-console
+•⁠  ⁠Username: sa
+•⁠  ⁠Password: Blank
 
-JDBC URL:
-⁠ jdbc:h2:mem:securitydb ⁠
-
-H2 Console:
-⁠ http://localhost:8080/h2-console ⁠
+Note: H2 in-memory database data resets when the application restarts.
 
 ## Security Configuration
 •⁠  ⁠BCrypt password hashing
-•⁠  ⁠JWT secret configured through environment variable ⁠ JWT_SECRET ⁠
+•⁠  ⁠JWT secret configured using JWT_SECRET environment variable
 •⁠  ⁠Role-based access control
 •⁠  ⁠CSRF disabled for stateless API security
+•⁠  ⁠JWT-based request authentication
 
 ## How to Run
 1.⁠ ⁠Open the project in IntelliJ IDEA.
-2.⁠ ⁠Configure the ⁠ JWT_SECRET ⁠ environment variable.
-3.⁠ ⁠Run ⁠ SpringSeciurityDemoApplication ⁠.
+2.⁠ ⁠Configure the JWT_SECRET environment variable.
+3.⁠ ⁠Run SpringSeciurityDemoApplication.
 4.⁠ ⁠Test APIs using Postman.
 
-## Pending Work
-•⁠  ⁠JWT login verification and token testing
+## Testing Completed
+•⁠  ⁠User registration tested successfully.
+•⁠  ⁠User login tested successfully.
+•⁠  ⁠JWT authentication tested.
+•⁠  ⁠Admin API tested.
+•⁠  ⁠Instructor API tested.
+•⁠  ⁠GitHub repository updated.
+
+## Future Improvements
 •⁠  ⁠Refresh Token functionality
 •⁠  ⁠Logout functionality
-•⁠  ⁠Account Lock functionality
-•⁠  ⁠Automated testing
-•⁠  ⁠README and project cleanup
+•⁠  ⁠Account lock functionality
+•⁠  ⁠Automated unit and integration testing
 
 ## Author
 Diksha
