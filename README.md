@@ -1,7 +1,7 @@
 # Spring Security Demo
 
 ## Project Overview
-This project is a Spring Boot application that demonstrates user registration, login, password encryption, and role-based access control.
+A Spring Boot application demonstrating user registration, password encryption, and JWT-based authentication using Spring Security.
 
 ## Technologies Used
 •⁠  ⁠Java 21
@@ -10,25 +10,24 @@ This project is a Spring Boot application that demonstrates user registration, l
 •⁠  ⁠Spring Data JPA
 •⁠  ⁠H2 Database
 •⁠  ⁠Maven
-•⁠  ⁠Postman
+•⁠  ⁠JWT (JSON Web Token)
 •⁠  ⁠BCrypt Password Encoder
 
-## Features
+## Features Implemented
 •⁠  ⁠User Registration API
-•⁠  ⁠User Login API
 •⁠  ⁠Password encryption using BCrypt
-•⁠  ⁠Duplicate email validation
-•⁠  ⁠User authentication
+•⁠  ⁠H2 Database integration
+•⁠  ⁠JWT token generation implementation
+•⁠  ⁠JWT Authentication Filter
 •⁠  ⁠Role-based authorization
-•⁠  ⁠Protected Admin APIs
-•⁠  ⁠HTTP error handling (400, 401, 403, 409)
+•⁠  ⁠Stateless session management
 
 ## API Endpoints
 
 ### 1. User Registration
-POST ⁠ /api/auth/register ⁠
+*POST* ⁠ /api/auth/register ⁠
 
-Request:
+Request Body:
 ⁠ json
 {
 "name": "Diksha",
@@ -37,12 +36,10 @@ Request:
 }
  ⁠
 
-Success Response: ⁠ 201 Created ⁠
-
 ### 2. User Login
-POST ⁠ /api/auth/login ⁠
+*POST* ⁠ /api/auth/login ⁠
 
-Request:
+Request Body:
 ⁠ json
 {
 "email": "diksha@example.com",
@@ -50,36 +47,34 @@ Request:
 }
  ⁠
 
-Success Response: ⁠ 200 OK ⁠
+## Database Configuration
+Database: H2 In-Memory Database
 
-### 3. Admin API
-GET ⁠ /api/admin/test ⁠
+JDBC URL:
+⁠ jdbc:h2:mem:securitydb ⁠
 
-Access is restricted to users with the ADMIN role.
+H2 Console:
+⁠ http://localhost:8080/h2-console ⁠
 
-## Security Features
-•⁠  ⁠Passwords are stored using BCrypt hashing.
-•⁠  ⁠Duplicate email registration is prevented.
-•⁠  ⁠Invalid login credentials return 401 Unauthorized.
-•⁠  ⁠Restricted access returns 403 Forbidden.
-•⁠  ⁠Admin endpoints require ADMIN role.
+## Security Configuration
+•⁠  ⁠BCrypt password hashing
+•⁠  ⁠JWT secret configured through environment variable ⁠ JWT_SECRET ⁠
+•⁠  ⁠Role-based access control
+•⁠  ⁠CSRF disabled for stateless API security
 
 ## How to Run
-1.⁠ ⁠Install Java 21.
-2.⁠ ⁠Open the project in IntelliJ IDEA.
-3.⁠ ⁠Reload Maven dependencies.
-4.⁠ ⁠Run the main Spring Boot application class.
-5.⁠ ⁠Test APIs using Postman.
+1.⁠ ⁠Open the project in IntelliJ IDEA.
+2.⁠ ⁠Configure the ⁠ JWT_SECRET ⁠ environment variable.
+3.⁠ ⁠Run ⁠ SpringSeciurityDemoApplication ⁠.
+4.⁠ ⁠Test APIs using Postman.
 
-## Testing Results
-•⁠  ⁠Registration: 201 Created
-•⁠  ⁠Login: 200 OK
-•⁠  ⁠Invalid Password: 401 Unauthorized
-•⁠  ⁠Access Restriction: 403 Forbidden
-•⁠  ⁠Duplicate Email: 409 Conflict
-
-## Database
-H2 Database is used for development and testing.
+## Pending Work
+•⁠  ⁠JWT login verification and token testing
+•⁠  ⁠Refresh Token functionality
+•⁠  ⁠Logout functionality
+•⁠  ⁠Account Lock functionality
+•⁠  ⁠Automated testing
+•⁠  ⁠README and project cleanup
 
 ## Author
 Diksha
